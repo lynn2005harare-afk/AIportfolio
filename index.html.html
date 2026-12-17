@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lynn Evans | AI Strategy & Digital Transformation Portfolio</title>
+
+  <!-- Google Fonts: Playfair Display (Headings) & Inter (UI / Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Brand Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0F1E36',
+              light: '#16294A',
+              muted: '#233B63',
+            },
+            gold: {
+              DEFAULT: '#C5A059',
+              light: '#D4AF37',
+              soft: '#F7F1E3',
+            },
+            slate: {
+              body: '#1E293B',
+              muted: '#475569',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle architectural grid background for Hero */
+    .hero-pattern {
+      background-color: #0F1E36;
+      background-image:
+        radial-gradient(circle at 80% 20%, rgba(197, 160, 89, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(22, 41, 74, 0.9) 0%, transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    /* Smooth transitions for modal & cards */
+    .modal-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .modal-panel {
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -12px rgba(15, 30, 54, 0.14);
+    }
+  </style>
+</head>
+<body class="bg-[#F8F9FA] text-slate-body font-sans antialiased selection:bg-gold/30 selection:text-navy">
+
+  <!-- =====================================================================
+       1. STICKY TOP NAVIGATION BAR
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-navy/95 backdrop-blur-md border-b border-white/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Wordmark / Monogram -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-lg border border-gold/60 bg-navy-light flex items-center justify-center text-gold font-serif font-bold text-lg tracking-wider group-hover:border-gold transition-colors">
+          LE
+        </div>
+        <div class="flex flex-col">
+          <span class="font-serif text-xl font-bold text-white tracking-wide leading-tight">Lynn Evans</span>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-gold/90 font-medium hidden sm:block">AI Strategy &amp; Research</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#portfolio" class="text-sm font-medium text-white/80 hover:text-gold transition-colors">Portfolio</a>
+        <a href="#methodology" class="text-sm font-medium text-white/80 hover:text-gold transition-colors">Methodology</a>
+        <a href="#about" class="text-sm font-medium text-white/80 hover:text-gold transition-colors">About</a>
+        <a href="#skills" class="text-sm font-medium text-white/80 hover:text-gold transition-colors">Skills &amp; Tools</a>
+        <a href="#contact" class="px-5 py-2.5 rounded-lg border border-gold text-gold text-sm font-semibold hover:bg-gold hover:text-navy transition-all">
+          Book a Consultation
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-white/80 hover:text-gold hover:bg-white/5 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-navy-light border-t border-white/10 px-4 py-4 space-y-3">
+      <a href="#portfolio" class="block py-2 text-sm font-medium text-white/90 hover:text-gold mobile-link">Portfolio</a>
+      <a href="#methodology" class="block py-2 text-sm font-medium text-white/90 hover:text-gold mobile-link">Methodology</a>
+      <a href="#about" class="block py-2 text-sm font-medium text-white/90 hover:text-gold mobile-link">About</a>
+      <a href="#skills" class="block py-2 text-sm font-medium text-white/90 hover:text-gold mobile-link">Skills &amp; Tools</a>
+      <a href="#contact" class="block text-center mt-2 px-5 py-3 rounded-lg border border-gold text-gold text-sm font-semibold hover:bg-gold hover:text-navy transition-colors mobile-link">
+        Book a Consultation
+      </a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO SECTION
+  ====================================================================== -->
+  <section id="top" class="hero-pattern text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold/40 bg-gold/10 text-gold text-xs font-semibold uppercase tracking-[0.15em] mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+          AI Consulting &amp; Postgraduate Strategy
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight mb-6">
+          Bridging Academic Rigor &amp; <span class="text-gold italic">Practical AI</span> Transformation
+        </h1>
+
+        <p id="heroSubheadline" class="text-base sm:text-lg text-white/80 leading-relaxed mb-10 max-w-2xl">
+          Strategic frameworks, evidence-based analytical reports, and applied AI case studies designed for forward-thinking organizations and academic assessors.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#contact" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-gold text-navy font-semibold text-sm sm:text-base shadow-lg shadow-gold/20 hover:bg-gold-light transition-all">
+            Book a Consultation
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </a>
+          <a href="#portfolio" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl border border-white/25 text-white font-semibold text-sm sm:text-base hover:border-gold hover:text-gold transition-all">
+            Explore Portfolio
+          </a>
+        </div>
+      </div>
+
+      <!-- Subtle Executive Stat Strip -->
+      <div class="mt-16 pt-8 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-4xl">
+        <div>
+          <p class="font-serif text-2xl sm:text-3xl font-bold text-gold">04+</p>
+          <p class="text-xs sm:text-sm text-white/70 mt-1">Showcase Artefacts</p>
+        </div>
+        <div>
+          <p class="font-serif text-2xl sm:text-3xl font-bold text-gold">Dual</p>
+          <p class="text-xs sm:text-sm text-white/70 mt-1">Client &amp; Academic Lenses</p>
+        </div>
+        <div>
+          <p class="font-serif text-2xl sm:text-3xl font-bold text-gold">100%</p>
+          <p class="text-xs sm:text-sm text-white/70 mt-1">Evidence-Based Approach</p>
+        </div>
+        <div>
+          <p class="font-serif text-2xl sm:text-3xl font-bold text-gold">UK</p>
+          <p class="text-xs sm:text-sm text-white/70 mt-1">Remote &amp; Advisory Ready</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. DUAL-FILTERED PORTFOLIO SHOWCASE
+  ====================================================================== -->
+  <section id="portfolio" class="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Heading -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold mb-2">Selected Artefacts</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mb-3">Portfolio Showcase</h2>
+        <p class="text-slate-muted text-sm sm:text-base leading-relaxed">
+          Use the perspective toggle below to switch between commercial ROI outcomes for consulting clients and theoretical/methodological rigor for academic assessors.
+        </p>
+      </div>
+
+      <!-- Level 1: Audience Perspective Toggle -->
+      <div class="bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm inline-flex self-start lg:self-auto" role="group" aria-label="Audience Perspective Toggle">
+        <button id="toggleClient" type="button" class="px-5 py-2.5 rounded-lg text-sm font-semibold transition-all bg-navy text-white shadow-sm">
+          Client View
+        </button>
+        <button id="toggleAcademic" type="button" class="px-5 py-2.5 rounded-lg text-sm font-semibold transition-all text-slate-muted hover:text-navy">
+          Academic View
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Audience Explanation Banner -->
+    <div id="perspectiveBanner" class="mb-8 p-4 rounded-xl bg-gold-soft/70 border border-gold/30 flex items-start sm:items-center gap-3 text-sm text-navy">
+      <span class="w-2.5 h-2.5 rounded-full bg-gold flex-shrink-0 mt-1.5 sm:mt-0"></span>
+      <p id="perspectiveBannerText">
+        <strong>Client View Active:</strong> Emphasizing business ROI, operational efficiency, risk mitigation, and practical AI implementation outcomes.
+      </p>
+    </div>
+
+    <!-- Level 2: Category Filter Pills -->
+    <div id="categoryFilters" class="flex flex-wrap gap-2.5 mb-10">
+      <!-- Populated dynamically via JS -->
+    </div>
+
+    <!-- Project Cards Grid -->
+    <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 gap-7">
+      <!-- Populated dynamically via JS from PORTFOLIO_DATA -->
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. METHODOLOGY / HOW I WORK
+  ====================================================================== -->
+  <section id="methodology" class="py-20 sm:py-24 bg-navy text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold mb-2">Structured Approach</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-4">Methodology &amp; How I Work</h2>
+        <p class="text-white/75 text-sm sm:text-base leading-relaxed">
+          Every project connects rigorous strategic diagnosis with responsible, measurable AI deployment.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Step 1 -->
+        <div class="p-7 rounded-2xl bg-navy-light border border-white/10 hover:border-gold/50 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center font-serif font-bold text-gold text-lg mb-5">01</div>
+          <h3 class="font-serif text-xl font-bold mb-3">Diagnose &amp; Frame</h3>
+          <p class="text-sm text-white/75 leading-relaxed">Map organizational bottlenecks, stakeholder objectives, and baseline data readiness using structured diagnostic frameworks.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="p-7 rounded-2xl bg-navy-light border border-white/10 hover:border-gold/50 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center font-serif font-bold text-gold text-lg mb-5">02</div>
+          <h3 class="font-serif text-xl font-bold mb-3">Synthesize Evidence</h3>
+          <p class="text-sm text-white/75 leading-relaxed">Anchor recommendations in peer-reviewed strategy models, market benchmarks, and AI governance standards.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="p-7 rounded-2xl bg-navy-light border border-white/10 hover:border-gold/50 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center font-serif font-bold text-gold text-lg mb-5">03</div>
+          <h3 class="font-serif text-xl font-bold mb-3">Design Solution</h3>
+          <p class="text-sm text-white/75 leading-relaxed">Translate strategy into practical AI workflows, human-in-the-loop controls, and clear implementation roadmaps.</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="p-7 rounded-2xl bg-navy-light border border-white/10 hover:border-gold/50 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center font-serif font-bold text-gold text-lg mb-5">04</div>
+          <h3 class="font-serif text-xl font-bold mb-3">Measure &amp; Govern</h3>
+          <p class="text-sm text-white/75 leading-relaxed">Define KPIs for ROI, adoption, accuracy, and ethical compliance so transformation remains sustainable at scale.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. ABOUT / EXECUTIVE BIO
+  ====================================================================== -->
+  <section id="about" class="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-8 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left Visual / Monogram Card -->
+      <div class="lg:col-span-5">
+        <div class="aspect-[4/3] sm:aspect-square rounded-2xl bg-navy text-white p-8 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-10 -bottom-10 w-48 h-48 rounded-full border-2 border-gold/20"></div>
+          <div class="absolute -right-4 -bottom-4 w-32 h-32 rounded-full border border-gold/30"></div>
+          <div class="inline-flex w-14 h-14 rounded-xl bg-gold text-navy items-center justify-center font-serif font-bold text-2xl">
+            LE
+          </div>
+          <div>
+            <p class="font-serif text-3xl font-bold mb-2">Lynn Evans</p>
+            <p class="text-gold text-sm font-medium tracking-wide uppercase">AI Strategy &amp; Transformation</p>
+            <p class="text-white/70 text-xs mt-3 leading-relaxed">
+              Replace this card with your own portrait image anytime using the <code class="text-gold/90">PORTFOLIO_DATA</code> section.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Bio Content -->
+      <div class="lg:col-span-7">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold mb-2">Executive Profile</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mb-5">About Lynn Evans</h2>
+        <p id="aboutBio1" class="text-slate-muted leading-relaxed mb-4">
+          I specialize in translating complex strategic frameworks and emerging AI capabilities into clear, actionable roadmaps. My work bridges the gap between academic rigor and real-world operational delivery.
+        </p>
+        <p id="aboutBio2" class="text-slate-muted leading-relaxed mb-8">
+          Whether advising leadership teams on AI readiness and governance or presenting evidence-based research for academic assessment, my focus remains constant: structured thinking, transparent methodology, and measurable value.
+        </p>
+
+        <!-- Key Focus Areas -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-[#F8F9FA] border border-slate-200/80">
+            <p class="text-sm font-bold text-navy mb-1">Strategic Advisory</p>
+            <p class="text-xs text-slate-muted">AI maturity audits, operating model design &amp; change roadmaps.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#F8F9FA] border border-slate-200/80">
+            <p class="text-sm font-bold text-navy mb-1">Academic &amp; Applied Research</p>
+            <p class="text-xs text-slate-muted">Structured literature synthesis, case methodology &amp; governance reports.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. SKILLS & TOOLS
+  ====================================================================== -->
+  <section id="skills" class="py-16 sm:py-20 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold mb-2">Capabilities</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mb-3">Skills &amp; Tools</h2>
+        <p class="text-slate-muted text-sm sm:text-base">A balanced toolkit spanning management strategy, applied AI, and research governance.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <!-- Category 1 -->
+        <div class="p-7 rounded-2xl bg-[#F8F9FA] border border-slate-200">
+          <h3 class="font-serif text-xl font-bold text-navy mb-4 pb-3 border-b border-gold/30">Strategic Frameworks</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-navy">McKinsey 7-S</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-navy">Porter's Five Forces</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-navy">PESTLE Analysis</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-navy">SWOT / TOWS</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-navy">Balanced Scorecard</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-navy">AI Maturity Models</span>
+          </div>
+        </div>
+
+        <!-- Category 2 -->
+        <div class="p-7 rounded-2xl bg-[#F8F9FA] border border-slate-200">
+          <h3 class="font-serif text-xl font-bold text-navy mb-4 pb-3 border-b border-gold/30">AI &amp; Automation Tools</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-navy">Generative AI Workflows</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-navy">Prompt Engineering</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-navy">AI Prototyping</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-navy">HTML / No-Code Web</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-navy">Process Mapping</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-navy">Lovable / GitHub Pages</span>
+          </div>
+        </div>
+
+        <!-- Category 3 -->
+        <div class="p-7 rounded-2xl bg-[#F8F9FA] border border-slate-200">
+          <h3 class="font-serif text-xl font-bold text-navy mb-4 pb-3 border-b border-gold/30">Research &amp; Governance</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-navy">AI Ethics &amp; Risk</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-navy">Qualitative Synthesis</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-navy">Case Study Design</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-navy">Executive Reporting</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-navy">Data Privacy Basics</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-navy">Stakeholder Analysis</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. CONTACT & CONSULTATION SECTION (Zero-Backend)
+  ====================================================================== -->
+  <section id="contact" class="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <!-- Left Direct Contact Info -->
+      <div class="lg:col-span-5">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold mb-2">Get in Touch</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mb-4">Book a Consultation</h2>
+        <p class="text-slate-muted text-sm sm:text-base leading-relaxed mb-8">
+          Available for AI strategy discussions, digital transformation advisory, and academic portfolio inquiries. Send a message using the form or reach out directly.
+        </p>
+
+        <div class="space-y-4">
+          <a id="directEmailLink" href="mailto:hello@lynnevans-example.com" class="flex items-center gap-4 p-4 rounded-xl bg-white border border-slate-200 hover:border-gold transition-colors">
+            <div class="w-10 h-10 rounded-lg bg-navy text-gold flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-wider text-slate-muted font-semibold">Email</p>
+              <p id="directEmailText" class="text-sm font-semibold text-navy">hello@lynnevans-example.com</p>
+            </div>
+          </a>
+
+          <a id="linkedinLink" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-xl bg-white border border-slate-200 hover:border-gold transition-colors">
+            <div class="w-10 h-10 rounded-lg bg-navy text-gold flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-wider text-slate-muted font-semibold">LinkedIn</p>
+              <p class="text-sm font-semibold text-navy">Connect on LinkedIn</p>
+            </div>
+          </a>
+
+          <a id="calendarLink" href="#contact" class="flex items-center gap-4 p-4 rounded-xl bg-white border border-slate-200 hover:border-gold transition-colors">
+            <div class="w-10 h-10 rounded-lg bg-navy text-gold flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-wider text-slate-muted font-semibold">Scheduling (Optional)</p>
+              <p class="text-sm font-semibold text-navy">Add Calendly / Bookings URL</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Inquiry Form -->
+      <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-sm p-7 sm:p-10">
+        <form id="inquiryForm" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="senderName" class="block text-xs font-bold uppercase tracking-wider text-navy mb-2">Full Name</label>
+              <input id="senderName" type="text" required placeholder="Jane Smith" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20" />
+            </div>
+            <div>
+              <label for="senderEmail" class="block text-xs font-bold uppercase tracking-wider text-navy mb-2">Email Address</label>
+              <input id="senderEmail" type="email" required placeholder="jane@organization.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20" />
+            </div>
+          </div>
+
+          <div>
+            <label for="inquiryType" class="block text-xs font-bold uppercase tracking-wider text-navy mb-2">Inquiry Type</label>
+            <select id="inquiryType" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20">
+              <option value="Consulting Client">Consulting Client (AI / Transformation)</option>
+              <option value="Academic Assessor">Academic Assessor / Research</option>
+              <option value="Other">Other Inquiry</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="senderMessage" class="block text-xs font-bold uppercase tracking-wider text-navy mb-2">Project or Inquiry Details</label>
+            <textarea id="senderMessage" rows="4" required placeholder="Tell me briefly about your goals, timeline, or assessment context..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20"></textarea>
+          </div>
+
+          <!-- Feedback Message Box -->
+          <div id="formFeedback" class="hidden p-3.5 rounded-xl text-sm font-medium bg-gold-soft border border-gold/40 text-navy"></div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-navy text-white font-semibold text-sm hover:bg-navy-light transition-colors">
+              Open in Email App
+            </button>
+            <button id="copyInquiryBtn" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-gold text-navy font-semibold text-sm hover:bg-gold-soft transition-colors">
+              Copy Inquiry Details
+            </button>
+          </div>
+          <p class="text-xs text-slate-muted">
+            Zero-cost setup: This form works directly with your email client or clipboard—no paid backend server required.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-navy text-white/70 border-t border-white/10 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <p>&copy; <span id="currentYear"></span> <span class="text-white font-medium">Lynn Evans</span>. All rights reserved.</p>
+      <p class="text-xs text-gold/80">AI Strategy &amp; Transformation Portfolio &bull; Ready for GitHub Pages &amp; Lovable</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       8. INTERACTIVE PROJECT POP-UP MODAL
+  ====================================================================== -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <!-- Backdrop -->
+    <div id="modalBackdrop" class="modal-backdrop fixed inset-0 bg-navy/80 backdrop-blur-sm opacity-0"></div>
+
+    <!-- Modal Panel -->
+    <div id="modalPanel" class="modal-panel relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl border border-slate-200 opacity-0 scale-95">
+      <!-- Top Bar -->
+      <div class="sticky top-0 z-20 bg-navy text-white px-6 sm:px-8 py-5 flex items-start justify-between gap-4 rounded-t-3xl">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="modalCategory" class="px-2.5 py-1 rounded-md bg-gold text-navy text-[11px] font-bold uppercase tracking-wider">Category</span>
+            <span id="modalAudienceLens" class="px-2.5 py-1 rounded-md bg-white/10 text-gold text-[11px] font-semibold uppercase tracking-wider">Client View</span>
+          </div>
+          <h3 id="modalTitle" class="font-serif text-xl sm:text-2xl font-bold leading-snug">Project Title</h3>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="Close modal" class="p-2 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors flex-shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- Executive Summary (Dual Lens) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl bg-[#F8F9FA] border border-slate-200">
+            <h4 class="text-xs font-bold uppercase tracking-widest text-gold mb-2">Business Value &amp; ROI</h4>
+            <p id="modalClientSummary" class="text-sm text-slate-body leading-relaxed"></p>
+          </div>
+          <div class="p-5 rounded-2xl bg-[#F8F9FA] border border-slate-200">
+            <h4 class="text-xs font-bold uppercase tracking-widest text-navy mb-2">Theoretical &amp; Methodological Basis</h4>
+            <p id="modalAcademicSummary" class="text-sm text-slate-body leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Visual Diagram / Architecture Preview -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-navy mb-3">Architecture &amp; Framework Preview</h4>
+          <div id="modalDiagramBox" class="rounded-2xl border border-slate-200 bg-navy/5 p-6 flex items-center justify-center min-h-[180px]">
+            <!-- Styled SVG diagram injected via JS -->
+          </div>
+        </div>
+
+        <!-- Key Tags -->
+        <div id="modalTags" class="flex flex-wrap gap-2"></div>
+
+        <!-- Footer Actions -->
+        <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p class="text-xs text-slate-muted">Sample artefact — update the PDF path inside <code class="font-mono text-navy">PORTFOLIO_DATA</code> when your final report is ready.</p>
+          <a id="modalPdfBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gold text-navy font-semibold text-sm hover:bg-gold-light transition-colors flex-shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Download PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       9. CENTRALIZED CONTENT MANAGEMENT & APPLICATION LOGIC
+  ====================================================================== -->
+  <script>
+    /**
+     * =====================================================================
+     *  PORTFOLIO_DATA — EDIT EVERYTHING HERE!
+     *  To add a new project card, simply copy one of the objects inside the
+     *  `projects` array below, paste it at the bottom of the array, and
+     *  change the title, category, summaries, tags, and PDF link.
+     * =====================================================================
+     */
+    const PORTFOLIO_DATA = {
+      profile: {
+        name: "Lynn Evans",
+        email: "hello@lynnevans-example.com",
+        linkedinUrl: "https://www.linkedin.com",
+        bookingUrl: "#contact", // Replace with your Calendly or Microsoft Bookings URL
+      },
+
+      categories: ["All", "Strategic Frameworks", "AI Case Studies", "Reports"],
+
+      projects: [
+        {
+          id: "proj-1",
+          category: "Strategic Frameworks",
+          title: "AI Readiness & Governance Matrix",
+          clientSummary: "A practical 5-pillar diagnostic helping leadership teams score AI maturity, prioritize high-ROI automation wins, and reduce compliance risk before investing.",
+          academicSummary: "Synthesizes Dynamic Capabilities Theory and the NIST AI Risk Management Framework into a structured, testable maturity rubric for mid-sized enterprises.",
+          clientTags: ["ROI Prioritization", "Risk Mitigation", "Executive Diagnostic"],
+          academicTags: ["Dynamic Capabilities", "Maturity Rubric", "Governance Theory"],
+          pdfUrl: "pdfs/sample-report.pdf",
+          diagramType: "pillars"
+        },
+        {
+          id: "proj-2",
+          category: "AI Case Studies",
+          title: "Customer Support Triage Automation",
+          clientSummary: "Demonstrates how a human-in-the-loop LLM workflow can cut first-response times by an estimated 42% while preserving high customer satisfaction and brand tone.",
+          academicSummary: "Applies a single-case evaluation methodology examining human-AI collaboration thresholds, prompt determinism, and escalation accuracy metrics.",
+          clientTags: ["42% Faster Response", "Human-in-the-Loop", "Service Ops"],
+          academicTags: ["Case Study Method", "Evaluation Metrics", "Socio-Technical"],
+          pdfUrl: "pdfs/sample-report.pdf",
+          diagramType: "flow"
+        },
+        {
+          id: "proj-3",
+          category: "Reports",
+          title: "Strategic Impact of Generative AI in SMEs",
+          clientSummary: "An executive briefing translating emerging AI trends into actionable adoption roadmaps, cost-benefit guardrails, and workforce upskilling priorities.",
+          academicSummary: "A structured literature review synthesizing 25+ peer-reviewed sources through PESTLE and Porter's Five Forces lenses to assess competitive shifts.",
+          clientTags: ["Executive Briefing", "SME Strategy", "Adoption Roadmap"],
+          academicTags: ["Literature Synthesis", "PESTLE", "Five Forces"],
+          pdfUrl: "pdfs/sample-report.pdf",
+          diagramType: "matrix"
+        },
+        {
+          id: "proj-4",
+          category: "AI Case Studies",
+          title: "Automated Board Reporting Prototype",
+          clientSummary: "Streamlines monthly KPI commentary generation by consolidating operational summaries into structured executive briefs—saving ~6 hours per reporting cycle.",
+          academicSummary: "Investigates structured output constraints, hallucination mitigation via grounded source templates, and stakeholder trust in automated decision support.",
+          clientTags: ["6 hrs Saved/Cycle", "Decision Support", "Executive Reporting"],
+          academicTags: ["Grounded Outputs", "Trust Calibration", "Design Science"],
+          pdfUrl: "pdfs/sample-report.pdf",
+          diagramType: "cycle"
+        }
+      ]
+    };
+
+    // =====================================================================
+    //  APPLICATION STATE
+    // =====================================================================
+    let currentAudience = "client"; // "client" | "academic"
+    let currentCategory = "All";
+
+    // DOM References
+    const toggleClientBtn = document.getElementById("toggleClient");
+    const toggleAcademicBtn = document.getElementById("toggleAcademic");
+    const perspectiveBannerText = document.getElementById("perspectiveBannerText");
+    const categoryFiltersEl = document.getElementById("categoryFilters");
+    const portfolioGridEl = document.getElementById("portfolioGrid");
+
+    // Modal DOM References
+    const modal = document.getElementById("projectModal");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalPanel = document.getElementById("modalPanel");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    // Initialize contact links from PORTFOLIO_DATA
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+    document.getElementById("directEmailLink").href = `mailto:${PORTFOLIO_DATA.profile.email}`;
+    document.getElementById("directEmailText").textContent = PORTFOLIO_DATA.profile.email;
+    document.getElementById("linkedinLink").href = PORTFOLIO_DATA.profile.linkedinUrl;
+    document.getElementById("calendarLink").href = PORTFOLIO_DATA.profile.bookingUrl;
+
+    // Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    mobileMenuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+    document.querySelectorAll(".mobile-link").forEach(link => {
+      link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+    });
+
+    // =====================================================================
+    //  RENDER CATEGORY FILTER PILLS
+    // =====================================================================
+    function renderCategoryFilters() {
+      categoryFiltersEl.innerHTML = "";
+      PORTFOLIO_DATA.categories.forEach(category => {
+        const isActive = category === currentCategory;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = category;
+        btn.className = isActive
+          ? "px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-navy text-gold border border-navy shadow-sm transition-all"
+          : "px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-slate-muted border border-slate-200 hover:border-gold hover:text-navy transition-all";
+        btn.addEventListener("click", () => {
+          currentCategory = category;
+          renderCategoryFilters();
+          renderPortfolioGrid();
+        });
+        categoryFiltersEl.appendChild(btn);
+      });
+    }
+
+    // =====================================================================
+    //  AUDIENCE PERSPECTIVE TOGGLE
+    // =====================================================================
+    function setAudience(audience) {
+      currentAudience = audience;
+      if (audience === "client") {
+        toggleClientBtn.className = "px-5 py-2.5 rounded-lg text-sm font-semibold transition-all bg-navy text-white shadow-sm";
+        toggleAcademicBtn.className = "px-5 py-2.5 rounded-lg text-sm font-semibold transition-all text-slate-muted hover:text-navy";
+        perspectiveBannerText.innerHTML = "<strong>Client View Active:</strong> Emphasizing business ROI, operational efficiency, risk mitigation, and practical AI implementation outcomes.";
+      } else {
+        toggleAcademicBtn.className = "px-5 py-2.5 rounded-lg text-sm font-semibold transition-all bg-navy text-white shadow-sm";
+        toggleClientBtn.className = "px-5 py-2.5 rounded-lg text-sm font-semibold transition-all text-slate-muted hover:text-navy";
+        perspectiveBannerText.innerHTML = "<strong>Academic View Active:</strong> Emphasizing theoretical frameworks, research methodology, literature synthesis, and empirical rigor.";
+      }
+      renderPortfolioGrid();
+    }
+
+    toggleClientBtn.addEventListener("click", () => setAudience("client"));
+    toggleAcademicBtn.addEventListener("click", () => setAudience("academic"));
+
+    // =====================================================================
+    //  RENDER PORTFOLIO GRID
+    // =====================================================================
+    function renderPortfolioGrid() {
+      const filtered = PORTFOLIO_DATA.projects.filter(p =>
+        currentCategory === "All" || p.category === currentCategory
+      );
+
+      portfolioGridEl.innerHTML = "";
+
+      filtered.forEach(project => {
+        const summary = currentAudience === "client" ? project.clientSummary : project.academicSummary;
+        const tags = currentAudience === "client" ? project.clientTags : project.academicTags;
+
+        const card = document.createElement("article");
+        card.className = "card-hover bg-white rounded-2xl border border-slate-200 p-7 flex flex-col justify-between cursor-pointer group";
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", `View details for ${project.title}`);
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <span class="px-3 py-1 rounded-md bg-gold-soft text-navy text-[11px] font-bold uppercase tracking-wider border border-gold/30">
+                ${project.category}
+              </span>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-muted">
+                ${currentAudience === "client" ? "Client Lens" : "Academic Lens"}
+              </span>
+            </div>
+
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-navy group-hover:text-gold transition-colors mb-3 leading-snug">
+              ${project.title}
+            </h3>
+
+            <p class="text-sm text-slate-muted leading-relaxed mb-6">
+              ${summary}
+            </p>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap gap-2 mb-6">
+              ${tags.map(tag => `
+                <span class="px-2.5 py-1 rounded-md bg-[#F8F9FA] border border-slate-200 text-xs font-medium text-navy/80">
+                  ${tag}
+                </span>
+              `).join("")}
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-sm font-semibold text-navy group-hover:text-gold transition-colors inline-flex items-center gap-1.5">
+                View Details &amp; Diagram
+                <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </span>
+              <span class="text-xs text-slate-muted font-medium">PDF Ready</span>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener("click", () => openModal(project));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openModal(project);
+          }
+        });
+
+        portfolioGridEl.appendChild(card);
+      });
+    }
+
+    // =====================================================================
+    //  SVG DIAGRAM GENERATOR FOR MODAL PREVIEW
+    // =====================================================================
+    function getDiagramSVG(type) {
+      if (type === "flow") {
+        return `
+          <svg viewBox="0 0 600 130" class="w-full h-auto max-w-xl" aria-label="AI Workflow Diagram">
+            <rect x="10" y="30" width="120" height="70" rx="12" fill="#0F1E36" />
+            <text x="70" y="62" text-anchor="middle" fill="#C5A059" font-size="11" font-weight="bold">INPUT</text>
+            <text x="70" y="80" text-anchor="middle" fill="#FFFFFF" font-size="10">Ticket / Query</text>
+            <path d="M130 65 L165 65" stroke="#C5A059" stroke-width="2.5" marker-end="url(#arrow)" />
+            <rect x="170" y="30" width="120" height="70" rx="12" fill="#16294A" stroke="#C5A059" stroke-width="2" />
+            <text x="230" y="62" text-anchor="middle" fill="#C5A059" font-size="11" font-weight="bold">AI TRIAGE</text>
+            <text x="230" y="80" text-anchor="middle" fill="#FFFFFF" font-size="10">Intent &amp; Draft</text>
+            <path d="M290 65 L325 65" stroke="#C5A059" stroke-width="2.5" />
+            <rect x="330" y="30" width="120" height="70" rx="12" fill="#FFFFFF" stroke="#0F1E36" stroke-width="2" />
+            <text x="390" y="62" text-anchor="middle" fill="#0F1E36" font-size="11" font-weight="bold">HUMAN QA</text>
+            <text x="390" y="80" text-anchor="middle" fill="#475569" font-size="10">Approve / Edit</text>
+            <path d="M450 65 L485 65" stroke="#C5A059" stroke-width="2.5" />
+            <rect x="490" y="30" width="100" height="70" rx="12" fill="#C5A059" />
+            <text x="540" y="62" text-anchor="middle" fill="#0F1E36" font-size="11" font-weight="bold">OUTCOME</text>
+            <text x="540" y="80" text-anchor="middle" fill="#0F1E36" font-size="10">-42% Time</text>
+          </svg>
+        `;
+      }
+      if (type === "matrix") {
+        return `
+          <svg viewBox="0 0 560 150" class="w-full h-auto max-w-lg" aria-label="Strategic Impact Matrix">
+            <rect x="20" y="15" width="250" height="55" rx="10" fill="#0F1E36" />
+            <text x="145" y="40" text-anchor="middle" fill="#C5A059" font-size="11" font-weight="bold">QUICK WINS</text>
+            <text x="145" y="57" text-anchor="middle" fill="#FFFFFF" font-size="10">High Value &bull; Low Complexity</text>
+            <rect x="290" y="15" width="250" height="55" rx="10" fill="#16294A" stroke="#C5A059" stroke-width="1.5" />
+            <text x="415" y="40" text-anchor="middle" fill="#C5A059" font-size="11" font-weight="bold">STRATEGIC BETS</text>
+            <text x="415" y="57" text-anchor="middle" fill="#FFFFFF" font-size="10">High Value &bull; Long Horizon</text>
+            <rect x="20" y="82" width="250" height="55" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+            <text x="145" y="107" text-anchor="middle" fill="#0F1E36" font-size="11" font-weight="bold">FOUNDATION</text>
+            <text x="145" y="124" text-anchor="middle" fill="#475569" font-size="10">Data Quality &amp; Governance</text>
+            <rect x="290" y="82" width="250" height="55" rx="10" fill="#F8F9FA" stroke="#CBD5E1" stroke-width="1.5" />
+            <text x="415" y="107" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">DEPRIORITIZE</text>
+            <text x="415" y="124" text-anchor="middle" fill="#64748B" font-size="10">Low ROI &bull; High Friction</text>
+          </svg>
+        `;
+      }
+      // Default: pillars / cycle
+      return `
+        <svg viewBox="0 0 600 130" class="w-full h-auto max-w-xl" aria-label="Framework Pillars Diagram">
+          <rect x="15" y="20" width="105" height="90" rx="10" fill="#0F1E36" />
+          <text x="67" y="60" text-anchor="middle" fill="#C5A059" font-size="11" font-weight="bold">01</text>
+          <text x="67" y="78" text-anchor="middle" fill="#FFFFFF" font-size="10">Strategy</text>
+          <rect x="132" y="20" width="105" height="90" rx="10" fill="#16294A" />
+          <text x="184" y="60" text-anchor="middle" fill="#C5A059" font-size="11" font-weight="bold">02</text>
+          <text x="184" y="78" text-anchor="middle" fill="#FFFFFF" font-size="10">Data</text>
+          <rect x="249" y="20" width="105" height="90" rx="10" fill="#0F1E36" stroke="#C5A059" stroke-width="2" />
+          <text x="301" y="60" text-anchor="middle" fill="#C5A059" font-size="11" font-weight="bold">03</text>
+          <text x="301" y="78" text-anchor="middle" fill="#FFFFFF" font-size="10">Governance</text>
+          <rect x="366" y="20" width="105" height="90" rx="10" fill="#16294A" />
+          <text x="418" y="60" text-anchor="middle" fill="#C5A059" font-size="11" font-weight="bold">04</text>
+          <text x="418" y="78" text-anchor="middle" fill="#FFFFFF" font-size="10">Capability</text>
+          <rect x="483" y="20" width="105" height="90" rx="10" fill="#C5A059" />
+          <text x="535" y="60" text-anchor="middle" fill="#0F1E36" font-size="11" font-weight="bold">05</text>
+          <text x="535" y="78" text-anchor="middle" fill="#0F1E36" font-size="10">Scale</text>
+        </svg>
+      `;
+    }
+
+    // =====================================================================
+    //  MODAL OPEN / CLOSE
+    // =====================================================================
+    function openModal(project) {
+      document.getElementById("modalCategory").textContent = project.category;
+      document.getElementById("modalAudienceLens").textContent = currentAudience === "client" ? "Client View Active" : "Academic View Active";
+      document.getElementById("modalTitle").textContent = project.title;
+      document.getElementById("modalClientSummary").textContent = project.clientSummary;
+      document.getElementById("modalAcademicSummary").textContent = project.academicSummary;
+      document.getElementById("modalDiagramBox").innerHTML = getDiagramSVG(project.diagramType);
+      document.getElementById("modalPdfBtn").href = project.pdfUrl;
+
+      const allTags = [...project.clientTags, ...project.academicTags];
+      document.getElementById("modalTags").innerHTML = allTags.map(tag => `
+        <span class="px-3 py-1 rounded-full bg-gold-soft border border-gold/30 text-navy text-xs font-medium">${tag}</span>
+      `).join("");
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.classList.add("overflow-hidden");
+
+      requestAnimationFrame(() => {
+        modalBackdrop.classList.remove("opacity-0");
+        modalPanel.classList.remove("opacity-0", "scale-95");
+      });
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.add("opacity-0");
+      modalPanel.classList.add("opacity-0", "scale-95");
+      setTimeout(() => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.classList.remove("overflow-hidden");
+      }, 220);
+    }
+
+    closeModalBtn.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", closeModal);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+        closeModal();
+      }
+    });
+
+    // =====================================================================
+    //  ZERO-BACKEND CONTACT FORM (mailto + Copy to Clipboard)
+    // =====================================================================
+    const inquiryForm = document.getElementById("inquiryForm");
+    const copyInquiryBtn = document.getElementById("copyInquiryBtn");
+    const formFeedback = document.getElementById("formFeedback");
+
+    function showFeedback(message) {
+      formFeedback.textContent = message;
+      formFeedback.classList.remove("hidden");
+    }
+
+    inquiryForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("senderName").value.trim();
+      const email = document.getElementById("senderEmail").value.trim();
+      const type = document.getElementById("inquiryType").value;
+      const msg = document.getElementById("senderMessage").value.trim();
+
+      const subject = encodeURIComponent(`Portfolio Inquiry (${type}) - ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nInquiry Type: ${type}\n\nMessage:\n${msg}`);
+
+      window.location.href = `mailto:${PORTFOLIO_DATA.profile.email}?subject=${subject}&body=${body}`;
+      showFeedback("Opening your email app with your formatted inquiry. If nothing opens, click 'Copy Inquiry Details'.");
+    });
+
+    copyInquiryBtn.addEventListener("click", () => {
+      const name = document.getElementById("senderName").value.trim() || "(Name)";
+      const email = document.getElementById("senderEmail").value.trim() || "(Email)";
+      const type = document.getElementById("inquiryType").value;
+      const msg = document.getElementById("senderMessage").value.trim() || "(Message)";
+      const text = `To: ${PORTFOLIO_DATA.profile.email}\nName: ${name}\nEmail: ${email}\nInquiry Type: ${type}\nMessage: ${msg}`;
+
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showFeedback("Inquiry details copied to your clipboard!");
+      } catch (err) {
+        showFeedback("Could not copy automatically. Please select and copy your message manually.");
+      }
+      document.body.removeChild(textarea);
+    });
+
+    // Initial Render
+    renderCategoryFilters();
+    renderPortfolioGrid();
+  </script>
+</body>
+</html>
